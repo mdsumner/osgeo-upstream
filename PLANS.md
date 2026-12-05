@@ -4,7 +4,7 @@ One table of everything in flight or proposed: open tracker issues, live fork
 branches and new items from the 2026-10-25 sweep. Status words match the
 `status:` labels. Priorities are provisional; see PRIORITIES.md for the order.
 
-Last updated 2026-11-05.
+Last updated 2026-12-05.
 
 ## Multidim, byte references and Zarr
 
@@ -16,7 +16,7 @@ Last updated 2026-11-05.
 | Zarr V3 fill_value vs nodata survey (WP7a of #39) | [#41](https://github.com/mdsumner/osgeo-upstream/issues/41) | idea | P1 | Survey note in notes/, with small stores from zarr-python, xarray, GDAL |
 | Expose ReadCompressedData() to Python | [#35](https://github.com/mdsumner/osgeo-upstream/issues/35) | idea | P2 | Check what SWIG has now; C API exists since 2023 (#7081) |
 | Pick up `mdim info --detailed` default limit | [#34](https://github.com/mdsumner/osgeo-upstream/issues/34), PR OSGeo/gdal#13723 (another contributor, unmerged) | idea | P2 | Check #13723 review state; `mdim info` changed since (text/json, 2026-06) |
-| Zarr V3 `numcodecs.*` names: `numcodecs.zstd`, `numcodecs.zlib`, `numcodecs.shuffle` (blocks `/vsiicechunk/` on BRAN) | [#42](https://github.com/mdsumner/osgeo-upstream/issues/42), [notes/2026-11-03-zarr-codec-gaps.md](notes/2026-11-03-zarr-codec-gaps.md) C1-C3, plan [notes/2026-11-22-numcodecs-v3-plan.md](notes/2026-11-22-numcodecs-v3-plan.md); upstream: GDAL issue 14917 (open since 2026-07) | upstream | P1 | PR [OSGeo/gdal#15565](https://github.com/OSGeo/gdal/pull/15565) opened 2026-11-22 (zlib + shuffle, fixes 14917). Next: respond to review; then zstd |
+| Zarr V3 `numcodecs.*` names: `numcodecs.zstd`, `numcodecs.zlib`, `numcodecs.shuffle` (blocks `/vsiicechunk/` on BRAN) | [#42](https://github.com/mdsumner/osgeo-upstream/issues/42), [notes/2026-11-03-zarr-codec-gaps.md](notes/2026-11-03-zarr-codec-gaps.md) C1-C3, plan [notes/2026-11-22-numcodecs-v3-plan.md](notes/2026-11-22-numcodecs-v3-plan.md); upstream: GDAL issue 14917 (open since 2026-07) | ready | P1 | zlib + shuffle merged 2026-12-02 ([OSGeo/gdal#15565](https://github.com/OSGeo/gdal/pull/15565), 57404eaf; 14917 closed). Next: `numcodecs.zstd` (C1) PR, same shape (plan note, "Next") |
 | TIFF predictors as `imagecodecs_delta` (PREDICTOR=2) and `imagecodecs_floatpred` (PREDICTOR=3), Zarr V2 filter and V3 codec (blocks kerchunk and `/vsiicechunk/` on GHRSST MUR COGs; would allow predictor-3 Float32 COGs such as ESA CCI chl-a) | [#42](https://github.com/mdsumner/osgeo-upstream/issues/42), branch zarr-tiff-predictor-DRAFT (its predictor 3 byte order is wrong on little endian), notes C4-C6 | ready | P1 | Issue asking about the name, after the numcodecs one |
 | Zarr JPEG codec draft | [#42](https://github.com/mdsumner/osgeo-upstream/issues/42), branch zarr-jpeg | idea | P3 | No store needs it yet |
 | `/vsikerchunk_parquet_ref/`: row with null `path` and null `raw` read as a path, not a missing chunk ("Too large tile") | `frmts/zarr/vsikerchunk_parquet_ref.cpp` Open(), else branch after the `raw` check (master 5906ed4) | investigating | P2 | Small repro (one null row in refs.0.parq); fsspec treats it as missing |
@@ -136,6 +136,8 @@ Written against `3.14.0dev-fa1fc3c77e`. Starting points, not text to paste.
 
 | Item | Where | Status | P | Next step |
 |---|---|---|---|---|
+| netCDF driver calls netCDF-C without `hNCMutex` from six entry points (lazy band metadata, `SetMetadataItem`, multidim `GetSpatialRef`/`SetUnit`/`GetRawNoDataValue`); wrong `NETCDF_DIM_time` under threads | GDAL issue 15571 (another reporter); [notes/2026-11-24-netcdf-threadsafety/](notes/2026-11-24-netcdf-threadsafety/README.md) | investigating | P2 | Decide: comment on 15571 with the GDAL-only repro and the six sites, or a lock-coverage PR |
+| netCDF `SetMetadataItem()` returns `CE_Failure` on success, `CE_None` on failure (`!NCDFPutAttr`, `netcdfdataset.cpp:1182`, `:3026`) | same note, item 6 | ready | P2 | Small bug-fix PR with a test on the return value |
 | netCDF vector timeseries | [#43](https://github.com/mdsumner/osgeo-upstream/issues/43), branch netcdf-vector-timeseries | parked | P3 | wip since 2024 |
 | GNM crash and failures | [#32](https://github.com/mdsumner/osgeo-upstream/issues/32) | idea | P3 | |
 | TIFF explore | [#27](https://github.com/mdsumner/osgeo-upstream/issues/27) | idea | P3 | |

@@ -1,0 +1,56 @@
+diff --git a/frmts/netcdf/netcdfdataset.cpp b/frmts/netcdf/netcdfdataset.cpp
+index f9c303c4..42ea9325 100644
+--- a/frmts/netcdf/netcdfdataset.cpp
++++ b/frmts/netcdf/netcdfdataset.cpp
+@@ -1177,6 +1177,7 @@ CPLErr netCDFRasterBand::SetMetadataItem(const char *pszName,
+         }
+         else
+         {
++            CPLMutexHolderD(&hNCMutex);
+             cpl::down_cast<netCDFDataset *>(poDS)->SetDefineMode(true);
+ 
+             if (!NCDFPutAttr(cdfid, nZId, pszName, pszValue))
+@@ -1953,6 +1954,7 @@ void netCDFRasterBand::CreateMetadataFromAttributes()
+ void netCDFRasterBand::CreateMetadataFromOtherVars()
+ 
+ {
++    CPLMutexHolderD(&hNCMutex);
+     CPLAssert(!m_bCreateMetadataFromOtherVarsDone);
+     m_bCreateMetadataFromOtherVarsDone = true;
+ 
+@@ -3021,6 +3023,7 @@ CPLErr netCDFDataset::SetMetadataItem(const char *pszName, const char *pszValue,
+         }
+         else
+         {
++            CPLMutexHolderD(&hNCMutex);
+             SetDefineMode(true);
+ 
+             if (!NCDFPutAttr(cdfid, NC_GLOBAL, osName.c_str(), pszValue))
+diff --git a/frmts/netcdf/netcdfmultidim.cpp b/frmts/netcdf/netcdfmultidim.cpp
+index 620872ea..2cb171f9 100644
+--- a/frmts/netcdf/netcdfmultidim.cpp
++++ b/frmts/netcdf/netcdfmultidim.cpp
+@@ -2666,6 +2666,7 @@ const GDALExtendedDataType &netCDFVariable::GetDataType() const
+ 
+ bool netCDFVariable::SetUnit(const std::string &osUnit)
+ {
++    CPLMutexHolderD(&hNCMutex);
+     if (osUnit.empty())
+     {
+         nc_del_att(m_gid, m_varid, CF_UNITS);
+@@ -2691,6 +2692,7 @@ std::shared_ptr<OGRSpatialReference> netCDFVariable::GetSpatialRef() const
+     if (m_bSRSRead)
+         return m_poSRS;
+ 
++    CPLMutexHolderD(&hNCMutex);
+     m_bSRSRead = true;
+     netCDFDataset poDS;
+     poDS.ReadAttributes(m_gid, m_varid);
+@@ -3797,6 +3799,7 @@ bool netCDFVariable::IWrite(const GUInt64 *arrayStartIdx, const size_t *count,
+ 
+ const void *netCDFVariable::GetRawNoDataValue() const
+ {
++    CPLMutexHolderD(&hNCMutex);
+     const auto &dt = GetDataType();
+     if (dt.GetClass() != GEDTC_NUMERIC)
+         return nullptr;

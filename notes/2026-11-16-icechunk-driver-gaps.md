@@ -133,6 +133,13 @@ Workaround: `ICECHUNK:<path>?ignore-timestamp-etag=yes` (the query is only
 parsed with the `ICECHUNK:` prefix). Not covered by the WP4 validation or
 patches. Same fix could go with C and E (driver bug-fix PR).
 
+Filed 2026-12-15 as OSGeo/gdal issue 15730, reproduced on 3.14.0beta1
+(`ghcr.io/osgeo/gdal:ubuntu-small-3.14.0beta1`). The other gaps go one issue
+at a time, not as a list. A fix for F, C, E and G with offline tests (committed
+repo `autotest/gdrivers/data/icechunk/virtual_ref_local`, chunks at
+`file:///vsimem/`) is on local branch `icechunk-chunk-locations` in ~/gdal,
+from master `11562f6bcd`, uncommitted.
+
 ## G, found 2026-11-27
 
 `vcc://<container name>/<path>` locations (virtual refs relative to a named

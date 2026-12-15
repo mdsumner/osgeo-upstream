@@ -4,7 +4,7 @@ One table of everything in flight or proposed: open tracker issues, live fork
 branches and new items from the 2026-10-25 sweep. Status words match the
 `status:` labels. Priorities are provisional; see PRIORITIES.md for the order.
 
-Last updated 2026-12-05.
+Last updated 2026-12-15.
 
 ## Multidim, byte references and Zarr
 
@@ -34,7 +34,7 @@ Driver is master only; everything ships in 3.14 unless fixed before it branches.
 
 | Item | Where | Status | P | Next step |
 |---|---|---|---|---|
-| Last-modified check requires an exact match; Icechunk only refuses sources modified after the stored time (F) | note, F; `frmts/icechunk/vsiicechunk.cpp` ~L437 | ready | P1 | With C and E: one bug-fix PR, before 3.14 branches |
+| Last-modified check requires an exact match; Icechunk only refuses sources modified after the stored time (F) | note, F; `frmts/icechunk/vsiicechunk.cpp` ~L437; upstream [OSGeo/gdal#15730](https://github.com/OSGeo/gdal/issues/15730) (2026-12-15, on 3.14.0beta1) | upstream | P1 | Wait on 15730; fix ready on local branch `icechunk-chunk-locations` in ~/gdal (F, C, E, G, uncommitted) if asked |
 | `file://` chunk locations and `/vsiicechunk/{...?branch=}` query (C, E) | note; ref. patch `30732f5482` | ready | P1 | One bug-fix PR, before 3.14 branches |
 | Open by snapshot id (A) | note | ready | P2 | Feature PR |
 | Virtual chunk allow-list and its default (B) | note | idea | P2 | Issue asking about the default |

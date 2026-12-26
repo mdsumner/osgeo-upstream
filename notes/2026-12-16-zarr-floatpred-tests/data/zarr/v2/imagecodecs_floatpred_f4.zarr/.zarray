@@ -1,0 +1,28 @@
+{
+  "shape": [
+    2,
+    3
+  ],
+  "chunks": [
+    2,
+    3
+  ],
+  "dtype": "<f4",
+  "fill_value": 0.0,
+  "order": "C",
+  "filters": [
+    {
+      "id": "imagecodecs_floatpred",
+      "shape": [
+        2,
+        3
+      ],
+      "dtype": "<f4",
+      "axis": -1,
+      "dist": 1
+    }
+  ],
+  "dimension_separator": ".",
+  "compressor": null,
+  "zarr_format": 2
+}

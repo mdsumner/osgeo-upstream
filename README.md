@@ -20,6 +20,7 @@ Not an OSGeo project.
 | [PRIORITIES.md](PRIORITIES.md) | What to work on next, in order, and why |
 | [STRATEGY.md](STRATEGY.md) | Direction, themes and how contributions are made |
 | [LEDGER.md](LEDGER.md) | Learnt facts and the check behind each |
+| [gdal-plugins/](gdal-plugins/) | Home page for the gdal-burn, gdal-blockinfo, gdal-uvwarp and gdal-ragged plugins |
 | [notes/](notes/) | Sweeps, triage notes, repros |
 | [scripts/sweep.sh](scripts/sweep.sh) | Re-runs the status sweep (read-only git) |
 | [scripts/rundown.py](scripts/rundown.py) | Renders RUNDOWN.md (also run by an Action on every issue change) |

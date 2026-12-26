@@ -139,6 +139,7 @@ Written against `3.14.0dev-fa1fc3c77e`. Starting points, not text to paste.
 |---|---|---|---|---|
 | netCDF driver calls netCDF-C without `hNCMutex` from six entry points (lazy band metadata, `SetMetadataItem`, multidim `GetSpatialRef`/`SetUnit`/`GetRawNoDataValue`); wrong `NETCDF_DIM_time` under threads | GDAL issue 15571 (another reporter); [notes/2026-11-24-netcdf-threadsafety/](notes/2026-11-24-netcdf-threadsafety/README.md) | investigating | P2 | Decide: comment on 15571 with the GDAL-only repro and the six sites, or a lock-coverage PR |
 | netCDF `SetMetadataItem()` returns `CE_Failure` on success, `CE_None` on failure (`!NCDFPutAttr`, `netcdfdataset.cpp:1182`, `:3026`) | same note, item 6 | ready | P2 | Small bug-fix PR with a test on the return value |
+| Internal libtiff fails with `CMAKE_UNITY_BUILD=ON`: `static multiply_ms` in both `tif_luv.c` and `tif_pixarlog.c` end up in one unity batch after `tif_jpeg2000.c` was added (`671597d043`) | [notes/2026-12-21-libtiff-unity-multiply-ms.md](notes/2026-12-21-libtiff-unity-multiply-ms.md) | ready | P2 | Decide: GDAL CMake `UNITY_BUILD OFF` for libtiff (like libpng/zlib/libjpeg) or rename upstream in libtiff |
 | netCDF vector timeseries | [#43](https://github.com/mdsumner/osgeo-upstream/issues/43), branch netcdf-vector-timeseries | parked | P3 | wip since 2024 |
 | GNM crash and failures | [#32](https://github.com/mdsumner/osgeo-upstream/issues/32) | idea | P3 | |
 | TIFF explore | [#27](https://github.com/mdsumner/osgeo-upstream/issues/27) | idea | P3 | |

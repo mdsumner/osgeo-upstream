@@ -4,7 +4,7 @@ One table of everything in flight or proposed: open tracker issues, live fork
 branches and new items from the 2026-10-25 sweep. Status words match the
 `status:` labels. Priorities are provisional; see PRIORITIES.md for the order.
 
-Last updated 2026-12-15.
+Last updated 2027-01-01.
 
 ## Multidim, byte references and Zarr
 
@@ -145,6 +145,20 @@ Written against `3.14.0dev-fa1fc3c77e`. Starting points, not text to paste.
 | TIFF explore | [#27](https://github.com/mdsumner/osgeo-upstream/issues/27) | idea | P3 | |
 | Rogues gallery from raad | [#13](https://github.com/mdsumner/osgeo-upstream/issues/13) | idea | P2 | Good source of repros and figures |
 | Kernel, zonal stats, rasterize, raster to points | [#29](https://github.com/mdsumner/osgeo-upstream/issues/29) | idea | P3 | Strategy note rather than code |
+
+## PROJ (found 2027-01-01)
+
+Triage of [rust-proj-capability#19](https://github.com/mdsumner/rust-proj-capability/issues/19): [notes/2027-01-01-proj-issue19-triage.md](notes/2027-01-01-proj-issue19-triage.md).
+Nothing sent yet. ttomasz is free to file any of these, so first check PROJ for new issues and PRs.
+
+| Item | Where | Status | P | Next step |
+|---|---|---|---|---|
+| Dutch depths to ETRS89 40 m off (regression in 9.9) | triage 1, `singleoperation.cpp` | investigating | P1 | Write test, file |
+| `bipc` forward misses a tangent (up to 351 km) | triage 2, `bipc.cpp` | investigating | P1 | Write gie test, file |
+| `igh`, `igh_o`, `imoll`, `imoll_o` south pole inverse | triage 3 | investigating | P1 | Write gie tests, file |
+| Vienna and Poolbeg heights to ETRS89 unchanged (regression in 9.9) | triage 4 | investigating | P1 | Trace the operation search |
+| Esri Polar Stereographic Variant B; simplified WKT2 units; `wintri` default; `s2` far side; spherical laea in WKT1 | triage 5-9 | investigating | P2 | One report each |
+| `deformation` reverse iteration (about 0.1 mm) | triage 10 | investigating | P3 | After the others |
 
 ## Docs and housekeeping
 
